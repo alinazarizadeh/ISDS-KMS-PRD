@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سند نیازمندی‌های محصول — ISDS KMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --ink:#1e2433;
+  --ink-soft:#5a6478;
+  --primary:#3b5bfd;
+  --primary-dark:#2a44c9;
+  --primary-soft:#e8edff;
+  --accent:#00b894;
+  --accent-soft:#e2f8f1;
+  --amber:#f59e0b;
+  --amber-soft:#fff4de;
+  --rose:#e8467c;
+  --rose-soft:#ffe9f1;
+  --line:#e5e9f2;
+  --shadow:0 8px 28px rgba(30,41,74,.08);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:2;
+  font-size:15.5px;
+}
+
+/* ===== Progress bar ===== */
+#progress{position:fixed;top:0;right:0;height:4px;width:0;
+  background:linear-gradient(90deg,var(--primary),var(--accent));z-index:1000;
+  transition:width .15s linear}
+
+/* ===== Layout ===== */
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 80px}
+
+/* ===== Hero ===== */
+.hero{
+  background:
+    radial-gradient(1100px 500px at 85% -10%,rgba(0,184,148,.25),transparent 60%),
+    radial-gradient(900px 520px at 10% -20%,rgba(59,91,253,.45),transparent 60%),
+    linear-gradient(135deg,#141a2e 0%,#1d2749 55%,#232f5c 100%);
+  color:#fff;padding:72px 22px 64px;
+  position:relative;overflow:hidden;
+}
+.hero-inner{max-width:1060px;margin:0 auto;position:relative;z-index:2}
+.hero .badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  padding:6px 16px;border-radius:999px;font-size:13px;font-weight:500;
+  backdrop-filter:blur(6px);margin-bottom:22px;
+}
+.hero .badge .dot{width:8px;height:8px;border-radius:50%;background:#38ef7d;box-shadow:0 0 12px #38ef7d}
+.hero h1{font-size:34px;font-weight:800;line-height:1.6;margin-bottom:10px}
+.hero .sub{font-size:18px;color:#c6cdea;font-weight:300;margin-bottom:34px}
+.hero .slogan{
+  font-size:15px;color:#9db1f5;font-style:italic;letter-spacing:.3px;margin-top:26px;
+  display:inline-block;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;
+}
+
+/* doc meta grid */
+.meta-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;
+}
+.meta-item{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;padding:12px 16px;
+}
+.meta-item .k{font-size:11.5px;color:#9db1f5;margin-bottom:2px}
+.meta-item .v{font-size:14.5px;font-weight:600}
+
+/* ===== TOC ===== */
+.toc{
+  background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:26px 28px;margin:-34px auto 44px;max-width:1060px;position:relative;z-index:5;
+}
+.toc h3{font-size:14px;color:var(--ink-soft);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.toc h3::before{content:"";width:26px;height:3px;background:var(--primary);border-radius:2px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 20px}
+.toc a{
+  color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;
+  display:flex;align-items:baseline;gap:10px;transition:background .15s;
+}
+.toc a:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.toc a .n{color:var(--primary);font-weight:800;font-size:13px;min-width:26px}
+
+/* ===== Sections ===== */
+section{margin-bottom:52px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.sec-num{
+  min-width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),#6f8bff);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:800;box-shadow:0 6px 16px rgba(59,91,253,.35);
+}
+.sec-head h2{font-size:23px;font-weight:800}
+.sec-head .en{font-size:12.5px;color:var(--ink-soft);font-weight:400;display:block;margin-top:-4px}
+.card{
+  background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px 32px;border:1px solid var(--line);
+}
+.card p{margin-bottom:14px;color:#3d4557}
+.card p:last-child{margin-bottom:0}
+
+/* ===== Tables ===== */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{
+  background:linear-gradient(135deg,#232f5c,#3b5bfd);color:#fff;
+  padding:11px 16px;text-align:right;font-weight:600;font-size:13.5px;white-space:nowrap;
+}
+thead th:first-child{border-radius:0 10px 10px 0}
+thead th:last-child{border-radius:10px 0 0 10px}
+tbody td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f8faff}
+tbody tr:hover{background:var(--primary-soft)}
+tbody tr:last-child td{border-bottom:none}
+
+/* priority chips */
+.chip{display:inline-block;padding:2px 14px;border-radius:999px;font-size:12.5px;font-weight:700}
+.chip.p0{background:var(--rose-soft);color:var(--rose)}
+.chip.p1{background:var(--amber-soft);color:#b9770e}
+.chip.p2{background:var(--accent-soft);color:#00805c}
+
+/* ===== Callouts ===== */
+.callout{
+  border-radius:14px;padding:18px 20px;margin-top:18px;font-size:14.5px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.callout .ico{font-size:20px;line-height:1.6}
+.callout.note{background:var(--amber-soft);border:1px solid #f3dfae;color:#7a5a12}
+.callout.success{background:var(--accent-soft);border:1px solid #b9e9d8;color:#0c6b52}
+.callout.info{background:var(--primary-soft);border:1px solid #c9d6ff;color:#2b3f8f}
+
+/* ===== Vision banner ===== */
+.vision{
+  background:
+    radial-gradient(700px 300px at 90% 0%,rgba(0,184,148,.35),transparent 60%),
+    linear-gradient(135deg,#1c2647,#2f3f7e);
+  color:#fff;border-radius:var(--radius);padding:34px 36px;text-align:center;
+  position:relative;overflow:hidden;margin-bottom:52px;
+}
+.vision p{font-size:17px;color:#dfe6ff;line-height:2.1;max-width:820px;margin:0 auto 18px}
+.vision .motto{
+  font-size:21px;font-weight:800;
+  display:inline-block;padding:10px 28px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(4px);
+}
+
+/* ===== Lists ===== */
+ul.nice{list-style:none;padding-right:0}
+ul.nice li{
+  padding:8px 34px 8px 0;position:relative;color:#3d4557;
+}
+ul.nice li::before{
+  content:"";position:absolute;right:10px;top:20px;width:8px;height:8px;
+  border-radius:2px;transform:rotate(45deg);
+  background:linear-gradient(135deg,var(--primary),#6f8bff);
+}
+ul.nice.cols2{columns:2;column-gap:40px}
+@media(max-width:720px){ul.nice.cols2{columns:1}}
+
+/* ===== Domains grid ===== */
+.domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.domain{
+  background:var(--surface);border-radius:14px;border:1px solid var(--line);
+  padding:22px 22px 18px;box-shadow:0 3px 12px rgba(30,41,74,.05);
+  transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden;
+}
+.domain::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:var(--dc,var(--primary))}
+.domain:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d6ff}
+.domain .num{font-size:12px;font-weight:800;color:var(--dc,var(--primary));margin-bottom:4px}
+.domain h4{font-size:16.5px;font-weight:800;margin-bottom:2px}
+.domain .en{font-size:12px;color:var(--ink-soft);margin-bottom:12px;display:block}
+.domain ul{list-style:none}
+.domain ul li{
+  font-size:13.5px;color:#4a5266;padding:4px 18px 4px 0;position:relative;line-height:1.9;
+}
+.domain ul li::before{content:"▪";position:absolute;right:0;color:var(--dc,var(--primary))}
+
+/* ===== Layers diagram ===== */
+.layers{display:flex;flex-direction:column;gap:10px;margin:10px 0 6px}
+.layer{
+  display:flex;align-items:center;gap:18px;border-radius:12px;padding:16px 22px;
+  color:#fff;position:relative;overflow:hidden;min-height:74px;
+}
+.layer .ltag{font-size:11.5px;font-weight:800;opacity:.85;white-space:nowrap;direction:ltr}
+.layer .ltitle{font-size:16.5px;font-weight:800;direction:ltr;text-align:right}
+.layer .ldesc{font-size:13px;opacity:.9;line-height:1.8;margin-right:auto;text-align:left;direction:rtl;max-width:46%}
+@media(max-width:720px){.layer{flex-direction:column;align-items:flex-start;gap:6px}.layer .ldesc{max-width:100%;text-align:right}}
+.l1{background:linear-gradient(90deg,#0f766e,#14b8a6)}
+.l2{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.l3{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
+.l4{background:linear-gradient(90deg,#be185d,#f472b6)}
+.l5{background:linear-gradient(90deg,#b45309,#fbbf24)}
+
+/* ===== Roadmap timeline ===== */
+.timeline{position:relative;padding-right:30px}
+.timeline::before{
+  content:"";position:absolute;right:9px;top:8px;bottom:8px;width:3px;
+  background:linear-gradient(180deg,var(--primary),var(--accent));border-radius:2px;
+}
+.phase{position:relative;margin-bottom:26px}
+.phase .node{
+  position:absolute;right:-30px;top:14px;width:21px;height:21px;border-radius:50%;
+  background:#fff;border:5px solid var(--pc,var(--primary));z-index:2;
+  box-shadow:0 0 0 4px rgba(59,91,253,.12);
+}
+.phase-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:20px 24px;box-shadow:0 3px 12px rgba(30,41,74,.05);
+}
+.phase-card .ph-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.phase-card h4{font-size:17px;font-weight:800}
+.phase-card .ph-en{font-size:12.5px;color:var(--ink-soft);direction:ltr}
+.phase-card ul.nice li{padding:3px 30px 3px 0;font-size:14px}
+.phase-card ul.nice li::before{top:14px;background:var(--pc,var(--primary))}
+.phase .output{
+  margin-top:12px;background:var(--pc-soft,var(--primary-soft));
+  border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600;
+  color:var(--pc-text,var(--primary-dark));display:flex;gap:8px;align-items:center;
+}
+
+/* ===== Entity grid ===== */
+.entities{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.entity{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px;text-align:center;box-shadow:0 2px 8px rgba(30,41,74,.05);
+  transition:transform .15s,border-color .15s;
+}
+.entity:hover{transform:translateY(-3px);border-color:#c9d6ff}
+.entity .emoji{font-size:24px;display:block;margin-bottom:6px}
+.entity .fa{font-size:14.5px;font-weight:700;display:block}
+.entity .en{font-size:11.5px;color:var(--ink-soft);direction:ltr;display:block;margin-top:1px}
+
+/* ===== MVP two columns ===== */
+.mvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.mvp-grid{grid-template-columns:1fr}}
+.mvp-col{border-radius:14px;padding:22px 24px;border:1px solid}
+.mvp-col.in{background:var(--accent-soft);border-color:#b9e9d8}
+.mvp-col.out{background:var(--rose-soft);border-color:#f6cfdd}
+.mvp-col h4{font-size:16.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.mvp-col.in h4{color:#0c6b52}
+.mvp-col.out h4{color:#a3315c}
+.mvp-col ul{list-style:none}
+.mvp-col li{font-size:14px;padding:4px 24px 4px 0;position:relative;line-height:1.9}
+.mvp-col.in li::before{content:"✓";position:absolute;right:0;color:#0d9668;font-weight:800}
+.mvp-col.out li::before{content:"✕";position:absolute;right:0;color:#e8467c;font-weight:800}
+
+/* ===== Access levels ===== */
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.access .a{
+  border-radius:12px;padding:16px 18px;border:1px solid;text-align:center;
+}
+.access .a .lvl{font-weight:800;font-size:15px;direction:ltr;display:block;margin-bottom:4px}
+.access .a small{font-size:12.8px;line-height:1.8;display:block}
+.a.public{background:#eef7ff;border-color:#c4e0ff;color:#1e6bb8}
+.a.internal{background:var(--primary-soft);border-color:#c9d6ff;color:#2b3f8f}
+.a.restricted{background:var(--amber-soft);border-color:#f3dfae;color:#8a6416}
+.a.confidential{background:var(--rose-soft);border-color:#f6cfdd;color:#a3315c}
+
+/* ===== Deliverables ===== */
+.del-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.del{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 2px 8px rgba(30,41,74,.04);transition:transform .15s,border-color .15s;
+}
+.del:hover{transform:translateY(-2px);border-color:#c9d6ff}
+.del .did{
+  min-width:44px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  background:var(--primary-soft);color:var(--primary-dark);font-size:12.5px;font-weight:800;direction:ltr;
+}
+.del .dt{font-size:13.5px;font-weight:600;direction:ltr;text-align:right;line-height:1.6}
+
+/* ===== Final banner ===== */
+.final{
+  background:
+    radial-gradient(600px 260px at 15% 0%,rgba(59,91,253,.4),transparent 60%),
+    linear-gradient(135deg,#141a2e,#25335f);
+  color:#fff;border-radius:var(--radius);padding:40px 38px;text-align:center;margin-top:10px;
+}
+.final p{color:#c9d4f2;font-size:15.5px;line-height:2.2;max-width:840px;margin:0 auto 20px}
+.final .motto{
+  font-size:20px;font-weight:800;display:inline-block;padding:12px 30px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(59,91,253,.5),rgba(0,184,148,.5));
+  border:1px solid rgba(255,255,255,.25);
+}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;padding:34px 20px 44px;color:var(--ink-soft);font-size:13px;
+  border-top:1px solid var(--line);margin-top:56px;
+}
+footer .fh{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+footer .fh b{color:var(--ink)}
+
+@media print{
+  body{background:#fff}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toc{display:none}
+  .card{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge"><span class="dot"></span> نسخه V0.1 — پیش‌نویس اولیه</div>
+    <h1>سامانه یکپارچه مدیریت اطلاعات و دانش</h1>
+    <div class="sub">ISDS Integrated Knowledge Management System</div>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="k">نام پروژه</div><div class="v">ISDS Knowledge Management System</div></div>
+      <div class="meta-item"><div class="k">نام اختصاری</div><div class="v">ISDS KMS</div></div>
+      <div class="meta-item"><div class="k">سازمان</div><div class="v">مرکز سیستم‌های اطلاعات و علوم داده شریف</div></div>
+      <div class="meta-item"><div class="k">مالک پیشنهادی</div><div class="v">Product Management / PMO</div></div>
+      <div class="meta-item"><div class="k">نوع پروژه</div><div class="v">Organizational Knowledge Management</div></div>
+      <div class="meta-item"><div class="k">مخاطبان</div><div class="v">مدیران، کارشناسان، مهندسان، پژوهشگران و اعضای مرکز</div></div>
+    </div>
+    <div class="slogan">One Organization, One Connected Knowledge Ecosystem</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= TOC ================= -->
+<nav class="toc">
+  <h3>فهرست مطالب</h3>
+  <div class="toc-grid">
+    <a href="#sec1"><span class="n">۱</span> معرفی پروژه</a>
+    <a href="#sec2"><span class="n">۲</span> بیان مسئله</a>
+    <a href="#sec3"><span class="n">۳</span> چشم‌انداز محصول</a>
+    <a href="#sec4"><span class="n">۴</span> اهداف پروژه</a>
+    <a href="#sec5"><span class="n">۵</span> معماری کلان پروژه</a>
+    <a href="#sec6"><span class="n">۶</span> حوزه‌های اطلاعاتی مرکز</a>
+    <a href="#sec7"><span class="n">۷</span> معماری سامانه‌ها</a>
+    <a href="#sec8"><span class="n">۸</span> موجودیت‌های اصلی اطلاعاتی</a>
+    <a href="#sec9"><span class="n">۹</span> نیازمندی‌های عملکردی</a>
+    <a href="#sec10"><span class="n">۱۰</span> نیازمندی‌های غیرعملکردی</a>
+    <a href="#sec11"><span class="n">۱۱</span> استاندارد شناسنامه اطلاعات</a>
+    <a href="#sec12"><span class="n">۱۲</span> حاکمیت اطلاعات و دانش</a>
+    <a href="#sec13"><span class="n">۱۳</span> ذی‌نفعان پروژه</a>
+    <a href="#sec14"><span class="n">۱۴</span> محدوده نسخه اولیه (MVP)</a>
+    <a href="#sec15"><span class="n">۱۵</span> نقشه راه اجرایی</a>
+    <a href="#sec16"><span class="n">۱۶</span> معیارهای پذیرش MVP</a>
+    <a href="#sec17"><span class="n">۱۷</span> ریسک‌ها و چالش‌ها</a>
+    <a href="#sec18"><span class="n">۱۸</span> اقلام قابل تحویل</a>
+    <a href="#sec19"><span class="n">۱۹</span> جمع‌بندی</a>
+  </div>
+</nav>
+
+<!-- ================= 1 ================= -->
+<section id="sec1">
+  <div class="sec-head">
+    <div class="sec-num">۱</div>
+    <h2>معرفی پروژه <span class="en">Project Overview</span></h2>
+  </div>
+  <div class="card">
+    <p>مرکز سیستم‌های اطلاعات و علوم داده شریف در حوزه‌های مختلفی از جمله توسعه محصولات هوش مصنوعی، اجرای پروژه‌های صنعتی، پژوهش، آموزش، بازاریابی، توسعه کسب‌وکار و ارائه خدمات تخصصی فعالیت می‌کند.</p>
+    <p>در نتیجه این فعالیت‌ها، حجم قابل توجهی از اطلاعات، مستندات، داده‌ها، تجربیات و دانش سازمانی تولید می‌شود که بخشی از آن در سامانه‌های مختلف و بخشی در فایل‌ها، مکاتبات و دانش افراد نگهداری می‌شود.</p>
+    <p>هدف این پروژه، طراحی و ایجاد یک اکوسیستم یکپارچه برای شناسایی، دسته‌بندی، مدیریت، بازیابی و بهره‌برداری از اطلاعات و دانش مرکز است؛ به‌گونه‌ای که اعضای مرکز بتوانند متناسب با نقش و سطح دسترسی خود، به اطلاعات مورد نیاز دسترسی داشته باشند.</p>
+    <p>این سامانه در مراحل بعدی می‌تواند به‌عنوان زیرساخت دانشی <b>دستیار هوشمند سازمانی مرکز</b> نیز مورد استفاده قرار گیرد.</p>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="sec2">
+  <div class="sec-head">
+    <div class="sec-num">۲</div>
+    <h2>بیان مسئله <span class="en">Problem Statement</span></h2>
+  </div>
+  <div class="card">
+    <p>چالش‌هایی که در مرحله شناخت وضعیت موجود باید بررسی و اعتبارسنجی شوند عبارت‌اند از:</p>
+    <ul class="nice cols2">
+      <li>پراکندگی اطلاعات میان سامانه‌ها و ابزارهای مختلف</li>
+      <li>نبود معماری جامع برای مدیریت اطلاعات مرکز</li>
+      <li>نبود دسته‌بندی و سلسله‌مراتب استاندارد اطلاعات</li>
+      <li>دشواری دسترسی به اطلاعات و مستندات مورد نیاز</li>
+      <li>وابستگی بخشی از دانش سازمانی به افراد</li>
+      <li>نبود مرجع واحد و معتبر برای برخی اطلاعات</li>
+      <li>احتمال تولید و نگهداری نسخه‌های تکراری اسناد</li>
+      <li>نبود فرایند یکپارچه ثبت جلسات، تصمیمات و پیگیری مصوبات</li>
+      <li>نبود سازوکار مشخص برای به‌روزرسانی و اعتبارسنجی دانش</li>
+      <li>دشواری تهیه گزارش‌های جامع مدیریتی</li>
+      <li>نبود ارتباط ساختاریافته میان پروژه‌ها، محصولات، مشتریان، افراد و مستندات</li>
+      <li>محدودیت در بهره‌برداری از دانش سازمانی توسط ابزارهای هوش مصنوعی</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="sec3">
+  <div class="sec-head">
+    <div class="sec-num">۳</div>
+    <h2>چشم‌انداز محصول <span class="en">Product Vision</span></h2>
+  </div>
+  <div class="vision">
+    <p>ایجاد یک اکوسیستم اطلاعاتی و دانشی <b>یکپارچه، ساختاریافته، امن، توسعه‌پذیر و هوشمند</b> برای مرکز ISDS که تمامی حوزه‌های فعالیت مرکز را پوشش داده و دسترسی به اطلاعات معتبر، انتقال دانش، همکاری تیمی، تصمیم‌گیری مدیریتی و بهره‌گیری از هوش مصنوعی را تسهیل کند.</p>
+    <div class="motto">One Organization, One Connected Knowledge Ecosystem</div>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="sec4">
+  <div class="sec-head">
+    <div class="sec-num">۴</div>
+    <h2>اهداف پروژه <span class="en">Project Objectives</span></h2>
+  </div>
+  <div class="card">
+    <ul class="nice cols2">
+      <li>طراحی معماری کلان اطلاعات و دانش مرکز</li>
+      <li>شناسایی تمامی منابع اطلاعاتی و سامانه‌های موجود</li>
+      <li>ایجاد ساختار استاندارد و سلسله‌مراتبی اطلاعات</li>
+      <li>تعیین مرجع معتبر هر نوع اطلاعات (Single Source of Truth)</li>
+      <li>تعیین مالکیت و مسئولیت نگهداری اطلاعات</li>
+      <li>کاهش پراکندگی و تکرار اطلاعات</li>
+      <li>تسهیل دسترسی، جست‌وجو و بازیابی دانش</li>
+      <li>حفظ دانش و تجربیات سازمانی</li>
+      <li>بهبود گردش اطلاعات میان واحدهای مرکز</li>
+      <li>فراهم‌سازی بستر گزارش‌گیری یکپارچه مدیریتی</li>
+      <li>ایجاد زیرساخت لازم برای توسعه دستیار هوشمند سازمانی</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="sec5">
+  <div class="sec-head">
+    <div class="sec-num">۵</div>
+    <h2>معماری کلان پروژه <span class="en">Big Picture</span></h2>
+  </div>
+  <div class="card">
+    <p>معماری پیشنهادی پروژه شامل <b>پنج لایه اصلی</b> است:</p>
+    <div class="layers">
+      <div class="layer l5">
+        <span class="ltag">Layer 05</span>
+        <div><div class="ltitle">AI &amp; Intelligence</div></div>
+        <div class="ldesc">جست‌وجوی هوشمند، تحلیل و اتوماسیون</div>
+      </div>
+      <div class="layer l4">
+        <span class="ltag">Layer 04</span>
+        <div><div class="ltitle">Integration &amp; Governance</div></div>
+        <div class="ldesc">یکپارچه‌سازی، امنیت و حاکمیت اطلاعات</div>
+      </div>
+      <div class="layer l3">
+        <span class="ltag">Layer 03</span>
+        <div><div class="ltitle">Knowledge Management</div></div>
+        <div class="ldesc">سازمان‌دهی، مستندسازی و مدیریت دانش</div>
+      </div>
+      <div class="layer l2">
+        <span class="ltag">Layer 02</span>
+        <div><div class="ltitle">Applications &amp; Systems</div></div>
+        <div class="ldesc">سامانه‌ها و ابزارهای مدیریت اطلاعات</div>
+      </div>
+      <div class="layer l1">
+        <span class="ltag">Layer 01</span>
+        <div><div class="ltitle">Business &amp; Information Domains</div></div>
+        <div class="ldesc">حوزه‌های فعالیت و اطلاعات مرکز</div>
+      </div>
+    </div>
+    <div class="callout info">
+      <span class="ico">💡</span>
+      <span>این معماری با هدف <b>حفظ سامانه‌های تخصصی موجود و ایجاد ارتباط میان آن‌ها</b> طراحی می‌شود، نه جایگزینی تمامی سامانه‌ها با یک ابزار واحد.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="sec6">
+  <div class="sec-head">
+    <div class="sec-num">۶</div>
+    <h2>حوزه‌های اطلاعاتی مرکز <span class="en">Information Domains</span></h2>
+  </div>
+  <div class="domains">
+    <div class="domain" style="--dc:#0d9668">
+      <div class="num">۶.۱</div><h4>اطلاعات عمومی مرکز</h4><span class="en">General Information</span>
+      <ul>
+        <li>معرفی و تاریخچه مرکز</li><li>مأموریت، چشم‌انداز و ارزش‌ها</li>
+        <li>ساختار سازمانی</li><li>اطلاعات تماس و راه‌های ارتباطی</li>
+        <li>دستاوردها و افتخارات</li><li>اطلاعات عمومی و رسمی مرکز</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#7c3aed">
+      <div class="num">۶.۲</div><h4>افراد و منابع انسانی</h4><span class="en">People &amp; Human Resources</span>
+      <ul>
+        <li>مدیران و اعضای مرکز</li><li>اساتید، مشاوران و پژوهشگران</li>
+        <li>تیم‌های تخصصی</li><li>نقش‌ها و مسئولیت‌ها</li>
+        <li>مهارت‌ها و تخصص‌ها</li><li>جذب و استخدام</li>
+        <li>فرایند ورود و خروج اعضا</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#e8467c">
+      <div class="num">۶.۳</div><h4>مدیریت و استراتژی</h4><span class="en">Strategy &amp; Management</span>
+      <ul>
+        <li>استراتژی کلان مرکز</li><li>اهداف کوتاه‌مدت و بلندمدت</li>
+        <li>OKR و KPI</li><li>برنامه‌های توسعه مرکز</li>
+        <li>گزارش‌های مدیریتی</li><li>تصمیمات کلان</li>
+        <li>مدیریت ریسک</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#3b5bfd">
+      <div class="num">۶.۴</div><h4>محصولات و خدمات</h4><span class="en">Products &amp; Services</span>
+      <ul>
+        <li>پورتفولیوی محصولات مرکز</li><li>فراسا، Nexus و Jana</li>
+        <li>معرفی محصولات و قابلیت‌ها</li><li>کاتالوگ محصولات و خدمات</li>
+        <li>راهنماهای کاربری</li><li>مدل‌های ارائه خدمات</li>
+        <li>کاربردها و نمونه‌های اجرایی</li><li>دموهای محصولات</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#f59e0b">
+      <div class="num">۶.۵</div><h4>مدیریت محصول</h4><span class="en">Product Management</span>
+      <ul>
+        <li>Product Vision &amp; Strategy</li><li>Product Roadmap</li>
+        <li>Product Requirements (PRD)</li><li>Product Discovery</li>
+        <li>Product Backlog</li><li>تحقیقات بازار و بنچمارک</li>
+        <li>طراحی UI/UX</li><li>شاخص‌های عملکرد محصول</li>
+        <li>بازخورد کاربران</li><li>نسخه‌ها و Release Notes</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#0ea5e9">
+      <div class="num">۶.۶</div><h4>مدیریت پروژه</h4><span class="en">Project Management</span>
+      <ul>
+        <li>پورتفولیوی پروژه‌ها</li><li>پروژه‌های داخلی و سازمانی</li>
+        <li>پروژه‌های مشتریان</li><li>برنامه‌ریزی و زمان‌بندی</li>
+        <li>مدیریت تسک‌ها و اسپرینت‌ها</li><li>مدیریت منابع</li>
+        <li>گزارش‌های پیشرفت</li><li>مدیریت ریسک و وابستگی‌ها</li>
+        <li>مستندات تحویل پروژه</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#111827">
+      <div class="num">۶.۷</div><h4>مهندسی و فناوری</h4><span class="en">Engineering &amp; Technology</span>
+      <ul>
+        <li>معماری سامانه‌ها</li><li>مستندات فنی</li>
+        <li>توسعه نرم‌افزار</li><li>AI Engineering</li>
+        <li>Data Engineering</li><li>DevOps &amp; AIOps</li>
+        <li>MLOps &amp; LLMOps</li><li>زیرساخت، سرورها و GPU</li>
+        <li>API و SDK</li><li>تست و تضمین کیفیت</li>
+        <li>امنیت و نگهداری سامانه‌ها</li><li>مدیریت سورس‌کد و نسخه‌ها</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#e11d48">
+      <div class="num">۶.۸</div><h4>بازاریابی و ارتباطات</h4><span class="en">Marketing &amp; Communications</span>
+      <ul>
+        <li>استراتژی بازاریابی</li><li>Digital Marketing</li>
+        <li>مدیریت وب‌سایت</li><li>مدیریت شبکه‌های اجتماعی</li>
+        <li>تقویم محتوایی</li><li>تولید و انتشار محتوا</li>
+        <li>برندینگ و هویت بصری</li><li>Brand Book</li>
+        <li>روابط عمومی و رسانه</li><li>کمپین‌ها و تحلیل عملکرد</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#16a34a">
+      <div class="num">۶.۹</div><h4>آموزش و رویدادها</h4><span class="en">Education &amp; Events</span>
+      <ul>
+        <li>دوره‌های آموزشی</li><li>کارگاه‌های تخصصی</li>
+        <li>وبینارها و نشست‌های علمی</li><li>نمایشگاه‌ها و کنفرانس‌ها</li>
+        <li>اساتید و مدرسین</li><li>شرکت‌کنندگان</li>
+        <li>محتوا و مستندات آموزشی</li><li>گواهی‌نامه‌ها</li>
+        <li>ارزیابی و گزارش عملکرد رویدادها</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#8b5cf6">
+      <div class="num">۶.۱۰</div><h4>پژوهش و توسعه</h4><span class="en">Research &amp; Development</span>
+      <ul>
+        <li>حوزه‌های پژوهشی مرکز</li><li>مقالات و منابع علمی</li>
+        <li>گزارش‌های تحقیقاتی</li><li>پروژه‌های پژوهشی</li>
+        <li>آزمایش‌ها و نتایج</li><li>مطالعات فناوری</li>
+        <li>مدل‌ها و دیتاست‌ها</li><li>Proof of Concept</li>
+        <li>تجربیات و دستاوردهای پژوهشی</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#0891b2">
+      <div class="num">۶.۱۱</div><h4>فروش و توسعه کسب‌وکار</h4><span class="en">Business Development &amp; Sales</span>
+      <ul>
+        <li>مشتریان بالقوه و بالفعل</li><li>فرصت‌های کسب‌وکار</li>
+        <li>مذاکرات و تعاملات تجاری</li><li>پروپوزال‌ها</li>
+        <li>مدل‌های کسب‌وکار</li><li>قیمت‌گذاری محصولات و خدمات</li>
+        <li>شرکای تجاری</li><li>همکاری‌های علمی و صنعتی</li>
+        <li>مدیریت ارتباط با مشتریان</li><li>خدمات پس از فروش و پشتیبانی</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#d97706">
+      <div class="num">۶.۱۲</div><h4>جلسات و تصمیمات</h4><span class="en">Meetings &amp; Decisions</span>
+      <ul>
+        <li>تقویم جلسات</li><li>جلسات داخلی و مدیریتی</li>
+        <li>جلسات فنی و محصول</li><li>جلسات مشتریان</li>
+        <li>دستور جلسات</li><li>صورت‌جلسات (MoM)</li>
+        <li>مصوبات</li><li>اقدامات اجرایی (Action Items)</li>
+        <li>مسئولیت‌ها و مهلت انجام</li><li>تاریخچه تصمیمات (Decision Log)</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#be123c">
+      <div class="num">۶.۱۳</div><h4>مالی، حقوقی و قراردادها</h4><span class="en">Finance, Legal &amp; Contracts</span>
+      <ul>
+        <li>قراردادهای مشتریان</li><li>قراردادهای همکاری</li>
+        <li>تفاهم‌نامه‌ها</li><li>قراردادهای محرمانگی (NDA)</li>
+        <li>مستندات حقوقی</li><li>تعهدات قراردادی</li>
+        <li>بودجه و هزینه‌ها</li><li>درآمدها و پرداخت‌ها</li>
+        <li>صورت‌حساب‌ها</li><li>مالکیت فکری</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#475569">
+      <div class="num">۶.۱۴</div><h4>فرایندها و عملیات سازمانی</h4><span class="en">Processes &amp; Operations</span>
+      <ul>
+        <li>فرایندهای داخلی مرکز</li><li>دستورالعمل‌ها و استانداردها</li>
+        <li>Standard Operating Procedures (SOP)</li><li>مدیریت مکاتبات</li>
+        <li>قالب‌ها و چک‌لیست‌ها</li><li>مدیریت دارایی‌ها و تجهیزات</li>
+        <li>مدیریت دسترسی‌ها</li><li>سیاست‌های داخلی</li>
+      </ul>
+    </div>
+    <div class="domain" style="--dc:#059669">
+      <div class="num">۶.۱۵</div><h4>مدیریت دانش</h4><span class="en">Knowledge Management</span>
+      <ul>
+        <li>مستندات سازمانی</li><li>دانش و تجربیات اعضا</li>
+        <li>درس‌آموخته‌های پروژه‌ها</li><li>پایگاه دانش تخصصی</li>
+        <li>پرسش‌های متداول</li><li>واژه‌نامه تخصصی</li>
+        <li>منابع و مراجع</li><li>آرشیو مستندات</li>
+        <li>سیاست‌های مدیریت دانش</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="sec7">
+  <div class="sec-head">
+    <div class="sec-num">۷</div>
+    <h2>معماری سامانه‌ها <span class="en">Application Architecture</span></h2>
+  </div>
+  <div class="card">
+    <p>در این پروژه باید <b>سامانه مرجع هر حوزه اطلاعاتی</b> مشخص شود:</p>
+    <table>
+      <thead><tr><th>حوزه اطلاعاتی</th><th>سامانه مرجع فعلی یا پیشنهادی</th></tr></thead>
+      <tbody>
+        <tr><td>اطلاعات عمومی مرکز</td><td>Confluence</td></tr>
+        <tr><td>افراد و ساختار سازمانی</td><td>Confluence / HR System</td></tr>
+        <tr><td>مدیریت و استراتژی</td><td>Confluence</td></tr>
+        <tr><td>محصولات و خدمات</td><td>Confluence</td></tr>
+        <tr><td>مدیریت محصول</td><td>Confluence + Jira</td></tr>
+        <tr><td>مدیریت پروژه</td><td>Jira</td></tr>
+        <tr><td>مدیریت تسک‌ها و اسپرینت‌ها</td><td>Jira</td></tr>
+        <tr><td>مستندات فنی</td><td>Confluence / GitLab</td></tr>
+        <tr><td>مدیریت سورس‌کد</td><td>GitLab</td></tr>
+        <tr><td>مدیریت تست و کیفیت</td><td>Jira / GitLab</td></tr>
+        <tr><td>فایل‌ها و دارایی‌های دیجیتال</td><td>Drive</td></tr>
+        <tr><td>مدیریت وب‌سایت</td><td>Website CMS</td></tr>
+        <tr><td>شبکه‌های اجتماعی</td><td>Social Media Platforms</td></tr>
+        <tr><td>مدیریت بازاریابی</td><td>Confluence / Analytics</td></tr>
+        <tr><td>آموزش</td><td>LMS / Confluence</td></tr>
+        <tr><td>مدیریت رویدادها</td><td>Confluence / Calendar</td></tr>
+        <tr><td>مدیریت مشتریان</td><td>CRM</td></tr>
+        <tr><td>مدیریت فروش</td><td>CRM</td></tr>
+        <tr><td>زمان‌بندی جلسات</td><td>Calendar</td></tr>
+        <tr><td>صورت‌جلسات و تصمیمات</td><td>Confluence</td></tr>
+        <tr><td>پیگیری مصوبات</td><td>Jira</td></tr>
+        <tr><td>قراردادها و اسناد حقوقی</td><td>Restricted DMS</td></tr>
+        <tr><td>مدیریت مالی</td><td>Financial System</td></tr>
+        <tr><td>مکاتبات</td><td>Email / Administrative System</td></tr>
+        <tr><td>مدیریت دانش</td><td>Confluence</td></tr>
+        <tr><td>دستیار هوشمند سازمانی</td><td>Nexus</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="sec8">
+  <div class="sec-head">
+    <div class="sec-num">۸</div>
+    <h2>موجودیت‌های اصلی اطلاعاتی <span class="en">Core Entities</span></h2>
+  </div>
+  <div class="card">
+    <p>برای ایجاد ارتباط ساختاریافته میان اطلاعات، موجودیت‌های اصلی زیر تعریف می‌شوند:</p>
+    <div class="entities">
+      <div class="entity"><span class="emoji">👥</span><span class="fa">افراد</span><span class="en">People</span></div>
+      <div class="entity"><span class="emoji">🧑‍🤝‍🧑</span><span class="fa">تیم‌ها</span><span class="en">Teams</span></div>
+      <div class="entity"><span class="emoji">📦</span><span class="fa">محصولات</span><span class="en">Products</span></div>
+      <div class="entity"><span class="emoji">🛠️</span><span class="fa">خدمات</span><span class="en">Services</span></div>
+      <div class="entity"><span class="emoji">📋</span><span class="fa">پروژه‌ها</span><span class="en">Projects</span></div>
+      <div class="entity"><span class="emoji">🏢</span><span class="fa">مشتریان</span><span class="en">Customers</span></div>
+      <div class="entity"><span class="emoji">🤝</span><span class="fa">شرکا</span><span class="en">Partners</span></div>
+      <div class="entity"><span class="emoji">✅</span><span class="fa">فعالیت‌ها</span><span class="en">Tasks</span></div>
+      <div class="entity"><span class="emoji">🗓️</span><span class="fa">جلسات</span><span class="en">Meetings</span></div>
+      <div class="entity"><span class="emoji">⚖️</span><span class="fa">تصمیمات</span><span class="en">Decisions</span></div>
+      <div class="entity"><span class="emoji">📄</span><span class="fa">مستندات</span><span class="en">Documents</span></div>
+      <div class="entity"><span class="emoji">📝</span><span class="fa">قراردادها</span><span class="en">Contracts</span></div>
+      <div class="entity"><span class="emoji">🎓</span><span class="fa">دوره‌های آموزشی</span><span class="en">Courses</span></div>
+      <div class="entity"><span class="emoji">🎤</span><span class="fa">رویدادها</span><span class="en">Events</span></div>
+      <div class="entity"><span class="emoji">⚙️</span><span class="fa">فرایندها</span><span class="en">Processes</span></div>
+      <div class="entity"><span class="emoji">🗄️</span><span class="fa">دارایی‌ها</span><span class="en">Assets</span></div>
+    </div>
+    <p style="margin-top:20px">هر موجودیت باید <b>شناسه مشخصی</b> داشته باشد و ارتباط آن با سایر موجودیت‌ها تعریف شود.</p>
+    <div class="callout info">
+      <span class="ico">🔗</span>
+      <span><b>مثال:</b> یک مشتری می‌تواند دارای چند قرارداد باشد، هر قرارداد به یک یا چند پروژه مرتبط باشد و هر پروژه دارای اعضا، جلسات، مستندات، تسک‌ها و تصمیمات مشخص باشد.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="sec9">
+  <div class="sec-head">
+    <div class="sec-num">۹</div>
+    <h2>نیازمندی‌های عملکردی <span class="en">Functional Requirements</span></h2>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>شناسه</th><th>نیازمندی</th><th>اولویت</th></tr></thead>
+      <tbody>
+        <tr><td>FR-01</td><td>شناسایی و ثبت منابع اطلاعاتی مرکز</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-02</td><td>طراحی دسته‌بندی و سلسله‌مراتب اطلاعات</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-03</td><td>تعیین سامانه مرجع هر نوع اطلاعات</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-04</td><td>ایجاد شناسنامه حوزه‌های اطلاعاتی</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-05</td><td>تعیین مالک اطلاعات و مسئول به‌روزرسانی</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-06</td><td>تعریف سطوح دسترسی و محرمانگی</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-07</td><td>طراحی ساختار استاندارد Confluence</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-08</td><td>ایجاد قالب‌های استاندارد مستندسازی</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-09</td><td>مدیریت نسخه و وضعیت اسناد</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-10</td><td>ثبت جلسات، صورت‌جلسات و تصمیمات</td><td><span class="chip p0">P0</span></td></tr>
+        <tr><td>FR-11</td><td>ایجاد ارتباط میان محصولات، پروژه‌ها و مستندات</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-12</td><td>مدیریت چرخه عمر دانش و اسناد</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-13</td><td>اتصال به Jira</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-14</td><td>اتصال به GitLab</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-15</td><td>اتصال به منابع ذخیره‌سازی فایل‌ها</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-16</td><td>جست‌وجوی یکپارچه اطلاعات</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-17</td><td>داشبورد مدیریتی وضعیت اطلاعات و دانش</td><td><span class="chip p1">P1</span></td></tr>
+        <tr><td>FR-18</td><td>اتصال به دستیار هوشمند Nexus</td><td><span class="chip p2">P2</span></td></tr>
+        <tr><td>FR-19</td><td>جست‌وجوی معنایی و پاسخ‌گویی مبتنی بر RAG</td><td><span class="chip p2">P2</span></td></tr>
+        <tr><td>FR-20</td><td>گزارش‌گیری هوشمند و خودکارسازی فرایندها</td><td><span class="chip p2">P2</span></td></tr>
+      </tbody>
+    </table>
+    <div class="access" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="a internal"><span class="lvl">P0</span><small>ضروری در نسخه اولیه</small></div>
+      <div class="a restricted"><span class="lvl">P1</span><small>تکمیل و یکپارچه‌سازی</small></div>
+      <div class="a public"><span class="lvl">P2</span><small>توسعه قابلیت‌های هوشمند</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="sec10">
+  <div class="sec-head">
+    <div class="sec-num">۱۰</div>
+    <h2>نیازمندی‌های غیرعملکردی <span class="en">Non-Functional Requirements</span></h2>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>شناسه</th><th>نیازمندی</th><th>شرح</th></tr></thead>
+      <tbody>
+        <tr><td>NFR-01</td><td><b>Security</b></td><td>حفاظت از اطلاعات و جلوگیری از دسترسی غیرمجاز</td></tr>
+        <tr><td>NFR-02</td><td><b>Access Control</b></td><td>کنترل دسترسی مبتنی بر نقش و مجوز</td></tr>
+        <tr><td>NFR-03</td><td><b>Scalability</b></td><td>قابلیت توسعه متناسب با رشد مرکز</td></tr>
+        <tr><td>NFR-04</td><td><b>Maintainability</b></td><td>سهولت نگهداری و به‌روزرسانی اطلاعات</td></tr>
+        <tr><td>NFR-05</td><td><b>Usability</b></td><td>دسترسی ساده برای کاربران فنی و غیرفنی</td></tr>
+        <tr><td>NFR-06</td><td><b>Interoperability</b></td><td>قابلیت تعامل با سامانه‌های مختلف</td></tr>
+        <tr><td>NFR-07</td><td><b>Data Integrity</b></td><td>حفظ صحت و یکپارچگی اطلاعات</td></tr>
+        <tr><td>NFR-08</td><td><b>Traceability</b></td><td>قابلیت ردیابی منابع و تغییرات اطلاعات</td></tr>
+        <tr><td>NFR-09</td><td><b>Auditability</b></td><td>قابلیت ثبت و بررسی فعالیت‌های حساس</td></tr>
+        <tr><td>NFR-10</td><td><b>Backup &amp; Recovery</b></td><td>امکان پشتیبان‌گیری و بازیابی اطلاعات</td></tr>
+        <tr><td>NFR-11</td><td><b>Data Privacy</b></td><td>حفاظت از اطلاعات شخصی و سازمانی</td></tr>
+        <tr><td>NFR-12</td><td><b>Localization</b></td><td>پشتیبانی مناسب از زبان فارسی و انگلیسی</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="sec11">
+  <div class="sec-head">
+    <div class="sec-num">۱۱</div>
+    <h2>استاندارد شناسنامه اطلاعات <span class="en">Information Metadata</span></h2>
+  </div>
+  <div class="card">
+    <p>برای هر نوع اطلاعات یا مجموعه دانشی، شناسنامه استاندارد زیر تعریف می‌شود:</p>
+    <table>
+      <thead><tr><th>فیلد</th><th>شرح</th></tr></thead>
+      <tbody>
+        <tr><td><b>Information ID</b></td><td>شناسه اطلاعات</td></tr>
+        <tr><td><b>Title</b></td><td>عنوان</td></tr>
+        <tr><td><b>Domain</b></td><td>حوزه اطلاعاتی</td></tr>
+        <tr><td><b>Information Type</b></td><td>نوع اطلاعات</td></tr>
+        <tr><td><b>Source System</b></td><td>سامانه مرجع</td></tr>
+        <tr><td><b>Information Owner</b></td><td>مالک اطلاعات</td></tr>
+        <tr><td><b>Producer</b></td><td>تولیدکننده اطلاعات</td></tr>
+        <tr><td><b>Consumers</b></td><td>مصرف‌کنندگان اطلاعات</td></tr>
+        <tr><td><b>Access Level</b></td><td>سطح دسترسی</td></tr>
+        <tr><td><b>Update Frequency</b></td><td>دوره به‌روزرسانی</td></tr>
+        <tr><td><b>Last Updated</b></td><td>آخرین به‌روزرسانی</td></tr>
+        <tr><td><b>Version</b></td><td>نسخه</td></tr>
+        <tr><td><b>Status</b></td><td>وضعیت اعتبار اطلاعات</td></tr>
+        <tr><td><b>Related Entities</b></td><td>موجودیت‌های مرتبط</td></tr>
+        <tr><td><b>Integration Method</b></td><td>روش اتصال به سایر سامانه‌ها</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="sec12">
+  <div class="sec-head">
+    <div class="sec-num">۱۲</div>
+    <h2>حاکمیت اطلاعات و دانش <span class="en">Knowledge Governance</span></h2>
+  </div>
+  <div class="card">
+    <p>برای جلوگیری از ایجاد مجدد پراکندگی اطلاعات، اصول زیر در نظر گرفته می‌شود:</p>
+    <ul class="nice">
+      <li>هر نوع اطلاعات دارای <b>یک سامانه مرجع معتبر</b> باشد.</li>
+      <li>هر حوزه دانشی دارای <b>مالک مشخص</b> باشد.</li>
+      <li>مسئولیت تولید، تأیید و به‌روزرسانی اطلاعات تعریف شود.</li>
+      <li>اسناد دارای وضعیت <b>پیش‌نویس، تأییدشده، منسوخ‌شده یا آرشیوشده</b> باشند.</li>
+      <li>از ایجاد نسخه‌های غیرضروری و تکراری جلوگیری شود.</li>
+      <li>اطلاعات حساس تنها در اختیار افراد دارای مجوز قرار گیرد.</li>
+      <li>دستیار هوشمند نیز ملزم به رعایت مجوزهای دسترسی کاربران باشد.</li>
+      <li>بازبینی دوره‌ای اطلاعات و مستندات انجام شود.</li>
+    </ul>
+    <p style="margin-top:20px;margin-bottom:6px"><b>سطوح پیشنهادی دسترسی:</b></p>
+    <div class="access">
+      <div class="a public"><span class="lvl">Public</span><small>اطلاعات قابل انتشار عمومی</small></div>
+      <div class="a internal"><span class="lvl">Internal</span><small>اطلاعات قابل دسترسی برای اعضای مرکز</small></div>
+      <div class="a restricted"><span class="lvl">Restricted</span><small>اطلاعات محدود به افراد و تیم‌های مجاز</small></div>
+      <div class="a confidential"><span class="lvl">Confidential</span><small>اطلاعات محرمانه مدیریتی، مالی، حقوقی یا پروژه‌ای</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section id="sec13">
+  <div class="sec-head">
+    <div class="sec-num">۱۳</div>
+    <h2>ذی‌نفعان پروژه <span class="en">Stakeholders</span></h2>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>ذی‌نفع</th><th>مسئولیت پیشنهادی</th></tr></thead>
+      <tbody>
+        <tr><td>مدیریت مرکز</td><td>سیاست‌گذاری و تأیید معماری کلان</td></tr>
+        <tr><td>Product Management / PMO</td><td>راهبری، تحلیل نیازمندی‌ها و طراحی ساختار</td></tr>
+        <tr><td>Technical Team</td><td>بررسی سامانه‌ها و یکپارچه‌سازی فنی</td></tr>
+        <tr><td>AI Team</td><td>توسعه قابلیت‌های هوشمند و RAG</td></tr>
+        <tr><td>DevOps Team</td><td>زیرساخت، استقرار، امنیت و دسترسی</td></tr>
+        <tr><td>Marketing Team</td><td>مدیریت اطلاعات بازاریابی و ارتباطات</td></tr>
+        <tr><td>Education Team</td><td>مدیریت دانش آموزشی و رویدادها</td></tr>
+        <tr><td>Business Development</td><td>مدیریت اطلاعات مشتریان و فرصت‌ها</td></tr>
+        <tr><td>Finance &amp; Administration</td><td>مدیریت اطلاعات مالی، حقوقی و اداری</td></tr>
+        <tr><td>ISDS Members</td><td>تولید، نگهداری و بهره‌برداری از دانش</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section id="sec14">
+  <div class="sec-head">
+    <div class="sec-num">۱۴</div>
+    <h2>محدوده نسخه اولیه <span class="en">MVP Scope</span></h2>
+  </div>
+  <div class="card" style="margin-bottom:20px">
+    <p>نسخه اولیه پروژه بر <b>شناخت، طراحی و استانداردسازی اکوسیستم اطلاعاتی مرکز</b> تمرکز دارد.</p>
+  </div>
+  <div class="mvp-grid">
+    <div class="mvp-col in">
+      <h4>✅ در محدوده MVP</h4>
+      <ul>
+        <li>ممیزی منابع اطلاعاتی مرکز</li>
+        <li>شناسایی سامانه‌های موجود</li>
+        <li>طراحی Big Picture مرکز</li>
+        <li>طراحی معماری اطلاعات</li>
+        <li>تعیین حوزه‌ها و سلسله‌مراتب اطلاعاتی</li>
+        <li>تعیین سامانه مرجع هر حوزه</li>
+        <li>شناسایی شکاف‌های اطلاعاتی</li>
+        <li>تعیین مالکیت اطلاعات</li>
+        <li>طراحی ساختار Confluence</li>
+        <li>طراحی قالب‌های استاندارد مستندسازی</li>
+        <li>طراحی ساختار ثبت جلسات و تصمیمات</li>
+        <li>انتقال مستندات اولویت‌دار</li>
+      </ul>
+    </div>
+    <div class="mvp-col out">
+      <h4>🚫 خارج از محدوده MVP</h4>
+      <ul>
+        <li>توسعه سامانه اختصاصی مدیریت دانش از ابتدا</li>
+        <li>پیاده‌سازی Knowledge Graph</li>
+        <li>اتصال کامل تمامی سامانه‌های مرکز</li>
+        <li>خودکارسازی کامل فرایندهای سازمانی</li>
+        <li>توسعه کامل CRM، LMS یا سامانه مالی</li>
+        <li>توسعه دستیار هوشمند جامع سازمانی</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 15 ================= -->
+<section id="sec15">
+  <div class="sec-head">
+    <div class="sec-num">۱۵</div>
+    <h2>نقشه راه اجرایی <span class="en">Implementation Roadmap</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="phase" style="--pc:#7c3aed;--pc-soft:#f1ebfd;--pc-text:#5b21b6">
+      <div class="node"></div>
+      <div class="phase-card">
+        <div class="ph-head"><h4>فاز صفر: شناخت و ارزیابی</h4><span class="ph-en">Discovery &amp; Audit</span></div>
+        <ul class="nice">
+          <li>بررسی وضعیت موجود (AS-IS)</li>
+          <li>شناسایی حوزه‌های فعالیت مرکز</li>
+          <li>شناسایی سامانه‌ها و منابع اطلاعاتی</li>
+          <li>بررسی مستندات موجود</li>
+          <li>شناسایی نیازهای کاربران</li>
+          <li>شناسایی شکاف‌ها و اطلاعات تکراری</li>
+        </ul>
+        <div class="output">📤 <b>خروجی:</b> گزارش ممیزی اطلاعات و نقشه وضعیت موجود</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#3b5bfd;--pc-soft:#e8edff;--pc-text:#2b3f8f">
+      <div class="node"></div>
+      <div class="phase-card">
+        <div class="ph-head"><h4>فاز اول: طراحی معماری</h4><span class="ph-en">Information Architecture</span></div>
+        <ul class="nice">
+          <li>طراحی Big Picture</li>
+          <li>طراحی وضعیت مطلوب (TO-BE)</li>
+          <li>دسته‌بندی و سلسله‌مراتب اطلاعات</li>
+          <li>تعریف موجودیت‌ها و ارتباطات</li>
+          <li>تعیین سامانه‌های مرجع</li>
+          <li>طراحی حاکمیت و مالکیت اطلاعات</li>
+        </ul>
+        <div class="output">📤 <b>خروجی:</b> سند معماری کلان اطلاعات و دانش ISDS</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#0ea5e9;--pc-soft:#e5f5fd;--pc-text:#0b5e8a">
+      <div class="node"></div>
+      <div class="phase-card">
+        <div class="ph-head"><h4>فاز دوم: ایجاد پایگاه دانش</h4><span class="ph-en">Knowledge Base MVP</span></div>
+        <ul class="nice">
+          <li>طراحی و ایجاد Spaceهای مورد نیاز در Confluence</li>
+          <li>ایجاد قالب‌های استاندارد</li>
+          <li>انتقال و دسته‌بندی مستندات</li>
+          <li>ایجاد ساختار مدیریت جلسات و تصمیمات</li>
+          <li>آموزش اولیه اعضای مرکز</li>
+        </ul>
+        <div class="output">📤 <b>خروجی:</b> نسخه عملیاتی اولیه پایگاه دانش</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#f59e0b;--pc-soft:#fff4de;--pc-text:#8a6416">
+      <div class="node"></div>
+      <div class="phase-card">
+        <div class="ph-head"><h4>فاز سوم: یکپارچه‌سازی</h4><span class="ph-en">Integration</span></div>
+        <ul class="nice">
+          <li>اتصال Jira و Confluence</li>
+          <li>اتصال GitLab</li>
+          <li>اتصال منابع فایل و مستندات</li>
+          <li>اتصال سایر سامانه‌های مورد نیاز</li>
+          <li>ایجاد جست‌وجو و گزارش‌گیری یکپارچه</li>
+        </ul>
+        <div class="output">📤 <b>خروجی:</b> اکوسیستم اطلاعاتی یکپارچه مرکز</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#00b894;--pc-soft:#e2f8f1;--pc-text:#0c6b52">
+      <div class="node"></div>
+      <div class="phase-card">
+        <div class="ph-head"><h4>فاز چهارم: هوشمندسازی</h4><span class="ph-en">Knowledge Intelligence</span></div>
+        <ul class="nice">
+          <li>اتصال به Nexus</li>
+          <li>پیاده‌سازی RAG سازمانی</li>
+          <li>توسعه جست‌وجوی معنایی</li>
+          <li>پاسخ‌گویی هوشمند مبتنی بر مستندات</li>
+          <li>گزارش‌گیری مدیریتی</li>
+          <li>پیگیری هوشمند مصوبات</li>
+          <li>خودکارسازی فرایندهای منتخب</li>
+        </ul>
+        <div class="output">📤 <b>خروجی:</b> دستیار هوشمند سازمانی مبتنی بر دانش مرکز</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 ================= -->
+<section id="sec16">
+  <div class="sec-head">
+    <div class="sec-num">۱۶</div>
+    <h2>معیارهای پذیرش MVP <span class="en">Acceptance Criteria</span></h2>
+  </div>
+  <div class="card">
+    <p>نسخه اولیه زمانی قابل پذیرش خواهد بود که:</p>
+    <ul class="nice">
+      <li>معماری کلان اطلاعات مرکز تدوین و تأیید شده باشد.</li>
+      <li>تمامی حوزه‌های اولویت‌دار دارای ساختار اطلاعاتی مشخص باشند.</li>
+      <li>سامانه مرجع و مالک هر حوزه اولویت‌دار تعیین شده باشد.</li>
+      <li>ساختار اولیه Confluence ایجاد شده باشد.</li>
+      <li>قالب‌های استاندارد محصولات، پروژه‌ها، جلسات و مستندات آماده شده باشند.</li>
+      <li>مستندات اولویت‌دار مورد توافق منتقل و اعتبارسنجی شده باشند.</li>
+      <li>دسترسی کاربران آزمایشی متناسب با نقش آن‌ها بررسی شده باشد.</li>
+      <li>فرایند ثبت و پیگیری مصوبات حداقل در یک چرخه واقعی آزمایش شده باشد.</li>
+      <li>نقشه راه یکپارچه‌سازی و هوشمندسازی مرکز تدوین شده باشد.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 17 ================= -->
+<section id="sec17">
+  <div class="sec-head">
+    <div class="sec-num">۱۷</div>
+    <h2>ریسک‌ها و چالش‌ها <span class="en">Risks &amp; Challenges</span></h2>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>ریسک</th><th>راهکار پیشنهادی</th></tr></thead>
+      <tbody>
+        <tr><td>مقاومت اعضا در مستندسازی</td><td>ساده‌سازی فرایندها و قالب‌ها</td></tr>
+        <tr><td>پراکندگی منابع اطلاعاتی</td><td>تعیین سامانه مرجع</td></tr>
+        <tr><td>قدیمی شدن اطلاعات</td><td>تعیین مالک و دوره بازبینی</td></tr>
+        <tr><td>تکرار مستندات</td><td>مدیریت نسخه و ارجاع به منبع اصلی</td></tr>
+        <tr><td>افشای اطلاعات محرمانه</td><td>طبقه‌بندی و کنترل دسترسی</td></tr>
+        <tr><td>پیچیدگی یکپارچه‌سازی</td><td>اجرای مرحله‌ای پروژه</td></tr>
+        <tr><td>عدم استفاده مستمر اعضا</td><td>آموزش و ادغام با فرایندهای روزمره</td></tr>
+        <tr><td>وابستگی دانش به افراد</td><td>مستندسازی و انتقال دانش</td></tr>
+        <tr><td>افزایش بی‌رویه حجم اطلاعات</td><td>تعریف استاندارد ثبت و آرشیو</td></tr>
+        <tr><td>پاسخ نادرست دستیار هوشمند</td><td>اعتبارسنجی منابع و ارزیابی پاسخ‌ها</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 18 ================= -->
+<section id="sec18">
+  <div class="sec-head">
+    <div class="sec-num">۱۸</div>
+    <h2>اقلام قابل تحویل <span class="en">Deliverables</span></h2>
+  </div>
+  <div class="del-grid">
+    <div class="del"><div class="did">D01</div><div class="dt">ISDS Information Audit Report</div></div>
+    <div class="del"><div class="did">D02</div><div class="dt">ISDS Digital Ecosystem – Big Picture</div></div>
+    <div class="del"><div class="did">D03</div><div class="dt">AS-IS &amp; TO-BE Architecture</div></div>
+    <div class="del"><div class="did">D04</div><div class="dt">Information Taxonomy &amp; Hierarchy</div></div>
+    <div class="del"><div class="did">D05</div><div class="dt">Application &amp; System Inventory</div></div>
+    <div class="del"><div class="did">D06</div><div class="dt">Information Ownership Matrix</div></div>
+    <div class="del"><div class="did">D07</div><div class="dt">Knowledge Governance Framework</div></div>
+    <div class="del"><div class="did">D08</div><div class="dt">Information Metadata Standard</div></div>
+    <div class="del"><div class="did">D09</div><div class="dt">Confluence Space Architecture</div></div>
+    <div class="del"><div class="did">D10</div><div class="dt">Standard Documentation Templates</div></div>
+    <div class="del"><div class="did">D11</div><div class="dt">Meeting &amp; Decision Management Framework</div></div>
+    <div class="del"><div class="did">D12</div><div class="dt">ISDS Knowledge Base MVP</div></div>
+    <div class="del"><div class="did">D13</div><div class="dt">System Integration Roadmap</div></div>
+    <div class="del"><div class="did">D14</div><div class="dt">AI Knowledge Intelligence Roadmap</div></div>
+  </div>
+</section>
+
+<!-- ================= 19 ================= -->
+<section id="sec19">
+  <div class="sec-head">
+    <div class="sec-num">۱۹</div>
+    <h2>جمع‌بندی <span class="en">Executive Summary</span></h2>
+  </div>
+  <div class="final">
+    <p>پروژه ISDS Knowledge Management System با هدف ایجاد زیرساختی یکپارچه برای مدیریت اطلاعات، دانش و دارایی‌های دیجیتال مرکز تعریف شده است.</p>
+    <p>این پروژه با شناخت وضعیت موجود و طراحی معماری کلان آغاز می‌شود، سپس به استانداردسازی اطلاعات، ایجاد پایگاه دانش، یکپارچه‌سازی سامانه‌ها و در نهایت هوشمندسازی فرایندهای سازمانی توسعه پیدا می‌کند.</p>
+    <p>خروجی نهایی، اکوسیستمی خواهد بود که در آن اطلاعات و دانش مرکز <b>مستقل از افراد، قابل بازیابی، قابل اعتماد، ساختاریافته و متناسب با سطوح دسترسی</b> در اختیار اعضا و سامانه‌های هوشمند قرار می‌گیرد.</p>
+    <div class="motto">From Scattered Information to Connected Organizational Intelligence</div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="fh">📄 <b>ISDS Knowledge Management System</b> — سند نیازمندی‌های محصول (PRD)</div>
+  <div>نسخه V0.1 · وضعیت: پیش‌نویس اولیه · مالک: Product Management / PMO</div>
+  <div style="margin-top:6px;direction:ltr;color:#9aa3b5">ISDS — Information &amp; Data Science Center</div>
+</footer>
+
+<script>
+// reading progress bar
+const bar = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = p + '%';
+}, {passive:true});
+</script>
+</body>
+</html>
